@@ -1,45 +1,64 @@
-# Week 12: AI assistant and finish
+# CST1510 CW2 – Data Management Application
 
-**This week your project gains:** an Ask AI page (Groq or ChatGPT) that answers questions about your data, a README, and (optional) automatic tests.
+## Project Overview
 
+This application is a Python-based data management system developed using Streamlit and SQLite. It allows users to register, log in, view, search, analyse and manage records through an interactive interface.
+
+## Dataset Source
+
+The dataset was retrieved from the following source:
+
+https://api.github.com/orgs/python/repos
+
+## Features
+
+- User registration and authentication.
+- Secure password hashing.
+- SQLite database storage.
+- Data searching and filtering.
+- Interactive dashboard.
+- Adding, updating and deleting records.
+- AI assistant integration.
+- Automated testing using pytest.
+
+## Installation and Setup
+
+Run the following commands from the project directory:
+
+```bash
+python -m pip install -r requirements.txt
+python fetch_data.py
+python load_data.py
+python -m streamlit run main.py
 ```
-CST1510_CW2/
-  app_model/ai.py             (new)
-  pages/4_Ask_AI.py           (new)
-  requirements.txt            (new)
-  README.md                   (new)
-  tests/test_project.py       (new, optional)
-  .streamlit/secrets.toml     (private, never uploaded)
+
+## AI Assistant
+
+To enable the AI assistant, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and enter a valid Groq API key.
+
+The private secrets file must never be uploaded to GitHub.
+
+The AI assistant supports a missing-key fallback. Live AI responses have not been verified because of provider authentication issues.
+
+## Automated Testing
+
+Run the following command:
+
+```bash
+python -m pytest tests/test_project.py -v
 ```
 
----
+The tests cover authentication, database operations, data summaries and simulated AI responses.
 
-## Workshop
+## Project Structure
 
-| Do |
-|---|
-| **Demo:** ask the Ask AI page a question about the earthquake data; then run `python -m pytest` |
-| Topic: `01 - API Keys, Reviewed/` (keeping a key out of code) |
-| Topic: `02 - Calling the ChatGPT API/` (messages, roles, history, Groq, a Streamlit chat page) |
-| Topic: `03 - Testing Your App/` (optional: pytest, `tmp_path`, fakes instead of the network) |
-| Topic: `04 - Deploying/` (optional: putting it online) |
-
-## Lab
-
-Everything is in `LAB/W12_Lab.ipynb`.
-
-| Part | |
+| File or folder | Purpose |
 |---|---|
-| Steps 1 to 3 | key, first call, conversation history |
-| Step 4 | `app_model/ai.py` |
-| Step 5 | the chat page |
-| Step 6 | tests (optional) |
-| Step 7 | README, final walk-through, commit |
-
-## Folder
-
-| | |
-|---|---|
-| `DEMO/project/` | the instructor's finished example (earthquakes) |
-| `LAB/` | the step-by-step notebook |
-| `0x - topic folders` | walkthrough + examples |
+| main.py | Main application |
+| app_model/ | Database and application logic |
+| pages/ | Streamlit application pages |
+| DATA/ | Dataset and local database |
+| tests/ | Automated tests |
+| fetch_data.py | Retrieves dataset |
+| load_data.py | Loads records into SQLite |
+| requirements.txt | Python dependencies |

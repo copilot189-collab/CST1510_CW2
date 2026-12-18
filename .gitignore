@@ -1,11 +1,9 @@
+*.db
+.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
 .venv/
 .venv-1/
-__pycache__/
-.ipynb_checkpoints/
-.pytest_cache/
-.DS_Store
 .env
-DATA/app.db
 DATA/users.txt
-.streamlit/secrets.toml
 practice/

@@ -10,9 +10,9 @@ Run:  pytest 01_pytest_basics.py
 
 def status_of(open_issues, warning_at=50, limit=100):
     """Return OVER LIMIT, WARNING or OK for an issue count."""
-    if open_issues >= limit:
+    if open_issues > limit:
         return "OVER LIMIT"
-    elif open_issues >= warning_at:
+    elif open_issues > warning_at:
         return "WARNING"
     else:
         return "OK"
@@ -30,6 +30,9 @@ def test_status_warning():
 
 def test_status_ok():
     assert status_of(10) == "OK"
+
+def test_status_zero():
+    assert status_of(0) == "OK"
 
 
 # --- 2. Testing the EDGES, not just the middle - this is where bugs hide ---
