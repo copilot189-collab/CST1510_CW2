@@ -1,15 +1,6 @@
-"""
-WIDGETS AND THE RERUN MODEL
-==============================
-The single most important idea in Streamlit: every interaction reruns your
-WHOLE script, top to bottom.
-Run:  streamlit run 02_widgets_and_reruns.py
-"""
-
 import streamlit as st
 
-# --- 1. Widgets return their current value ---------------------------
-
+# 1. Widgets return their current value
 name = st.text_input("Your name")
 count = st.slider("Threshold", 0, 100, 50)
 choice = st.selectbox("Type", ["router", "switch", "access point"])
@@ -17,17 +8,11 @@ choice = st.selectbox("Type", ["router", "switch", "access point"])
 st.write(f"You picked: {choice}")
 st.write(f"Threshold is {count}")
 
-
-# --- 2. Moving a widget reruns the ENTIRE script from the top -----------
-# Not just this line - every line above, again, from st.title() down.
-# This keeps the mental model simple: no callbacks, no event handlers.
-
+# 2. Moving a widget reruns the entire script
 if st.button("Scan now"):
     st.write("Scanning...")
 
-
-# --- 3. The catch: ordinary variables reset on every rerun -----------
-
+# 3. Increasing counter
 if "count" not in st.session_state:
     st.session_state.count = 0
 
@@ -36,12 +21,33 @@ if st.button("Add one"):
 
 st.write("Total clicks:", st.session_state.count)
 
-# Without session_state, "Total clicks" would go back to 0 every single
-# rerun - a plain variable does not survive the script running again.
+# TRY IT 1 - Checkbox
+checked = st.checkbox("Enable monitoring")
+st.write("Checkbox checked:", checked)
 
+# TRY IT 2 - Decreasing counter
+if "decrease_count" not in st.session_state:
+    st.session_state.decrease_count = 0
 
-# --- TRY IT ------------------------------------------------------------------
-# 1. Add a checkbox and print whether it is checked.
-# 2. Add your own st.session_state counter that decreases instead of increases.
-# 3. Explain, in one sentence, why a plain Python variable cannot be used to
-#    count clicks across reruns, but st.session_state can.
+if st.button("Subtract one"):
+    st.session_state.decrease_count -= 1
+
+st.write("Decreasing total:", st.session_state.decrease_count)
+
+# TRY IT 3 - Explanation
+# A normal Python variable resets on every rerun,
+# whereas st.session_state preserves its value between reruns.
+# Topic 1 Challenge
+st.divider()
+st.subheader("Topic 1 Challenge")
+
+username = st.text_input("Enter your name", key="challenge_name")
+
+if "challenge_count" not in st.session_state:
+    st.session_state.challenge_count = 0
+
+if st.button("Click me"):
+    st.session_state.challenge_count += 1
+
+st.write("Your name:", username)
+st.write("Button clicks:", st.session_state.challenge_count)\

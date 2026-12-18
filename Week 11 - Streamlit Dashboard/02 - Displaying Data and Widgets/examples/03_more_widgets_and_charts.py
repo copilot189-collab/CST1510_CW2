@@ -29,7 +29,9 @@ if filtered.empty:
     st.warning("No rows match these filters.")
 else:
     st.line_chart(filtered.set_index("day")["sales"])
-    st.dataframe(filtered, hide_index=True)
+
+    st.subheader("Total sales per city")
+    st.bar_chart(filtered.groupby("city")["sales"].sum())
 
 
 # --- TRY IT ------------------------------------------------------------------
