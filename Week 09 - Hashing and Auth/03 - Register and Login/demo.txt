@@ -1,0 +1,2 @@
+alice,$2b$12$UqMPqUyqXQkhzHntdmH4ZeJ4bk.lEzOvW9yMkwMbeImP5/PJn0ilC
+ben,$2b$12$zb1nHBFBQhDa6hjRFuWYduIVdd5quPg7zdfteDA9YkvPFDnZqpgfu
